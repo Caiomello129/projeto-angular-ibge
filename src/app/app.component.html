@@ -1,0 +1,15 @@
+<ion-app>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" routerLink="/home"><span class="brand-mark">BL</span><span>Brasil Local<small>Guia de municípios</small></span></a>
+      <nav aria-label="Menu principal">
+        <a routerLink="/home" routerLinkActive="ativo">Início</a>
+        <a routerLink="/municipios" routerLinkActive="ativo">Municípios</a>
+        <a routerLink="/detalhes" routerLinkActive="ativo">Consultar código</a>
+        <a routerLink="/favoritos" routerLinkActive="ativo">Favoritos</a>
+      </nav>
+      <div class="sidebar-footer">Dados públicos · IBGE<br>Projeto de Mobile</div>
+    </aside>
+    <main class="principal"><router-outlet></router-outlet></main>
+  </div>
+</ion-app>

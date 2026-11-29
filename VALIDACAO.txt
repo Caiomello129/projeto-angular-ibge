@@ -1,0 +1,1 @@
+Projeto reconstruído a partir dos documentos auxiliares. Sintaxe TypeScript verificada com transpileModule; sintaxe do script de API verificada com node --check. Compilação Angular, testes de integração, API real e visualização no navegador ainda pendentes.

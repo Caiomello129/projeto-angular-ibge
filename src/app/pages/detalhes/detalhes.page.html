@@ -1,0 +1,87 @@
+<header class="page-header">
+  <span class="eyebrow">CONSULTA INDIVIDUAL</span>
+  <h1>Consultar código IBGE</h1>
+  <p>Informe o código oficial do município para acessar seus dados.</p>
+</header>
+
+<section class="panel">
+  <form class="lookup" (ngSubmit)="consultar()">
+    <label>
+      Código do município
+      <input
+        name="codigo"
+        [(ngModel)]="codigo"
+        inputmode="numeric"
+        placeholder="Ex.: 2611606"
+      >
+    </label>
+
+    <ion-button type="submit">Consultar</ion-button>
+  </form>
+
+  <p class="hint">
+    Exemplos: Recife (2611606) ou São Paulo (3550308).
+  </p>
+
+  @if (carregando) {
+    <div class="status">
+      <ion-spinner></ion-spinner>
+      Consultando...
+    </div>
+  } @else if (erro) {
+    <div class="status" role="alert">
+      {{ erro }}
+    </div>
+  } @else {
+    @if (municipio; as m) {
+      <article class="detail">
+        <div class="detail-top">
+          <div>
+            <span class="eyebrow">MUNICÍPIO</span>
+            <h2>{{ m.nome | nomeUf:(estado?.sigla ?? '') }}</h2>
+          </div>
+
+          <button
+            class="save"
+            [appSelecionado]="favoritos.contem(m.id)"
+            (click)="alternar(m)"
+          >
+            {{ favoritos.contem(m.id) ? 'Salvo' : 'Salvar favorito' }}
+          </button>
+        </div>
+
+        <dl class="facts">
+          <div>
+            <dt>Código IBGE</dt>
+            <dd>{{ m.id | codigoIbge }}</dd>
+          </div>
+
+          <div>
+            <dt>Estado</dt>
+            <dd>{{ estado?.nome ?? 'Não informado' }}</dd>
+          </div>
+
+          <div>
+            <dt>Região</dt>
+            <dd>{{ estado?.regiao?.nome ?? 'Não informada' }}</dd>
+          </div>
+
+          <div>
+            <dt>Microrregião</dt>
+            <dd>{{ m.microrregiao?.nome ?? 'Não informada' }}</dd>
+          </div>
+
+          <div>
+            <dt>Região imediata</dt>
+            <dd>{{ m['regiao-imediata']?.nome ?? 'Não informada' }}</dd>
+          </div>
+
+          <div>
+            <dt>Fonte</dt>
+            <dd>IBGE Localidades</dd>
+          </div>
+        </dl>
+      </article>
+    }
+  }
+</section>
