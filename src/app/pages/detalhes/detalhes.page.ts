@@ -8,12 +8,25 @@ import { Municipio, obterEstado } from '../../models/localidade';
 import { CodigoIbgePipe } from '../../pipes/codigo-ibge.pipe';
 import { NomeUfPipe } from '../../pipes/nome-uf.pipe';
 import { SelecionadoDirective } from '../../directives/selecionado.directive';
+import { ActivatedRoute } from '@angular/router';
 @Component({ standalone: true, imports: [FormsModule, IonButton, IonSpinner, CodigoIbgePipe, NomeUfPipe, SelecionadoDirective], templateUrl: './detalhes.page.html' })
 export class DetalhesPage implements OnInit, OnDestroy {
   codigo = '2611606'; municipio?: Municipio; carregando = false; erro = '';
   private requisicao?: Subscription;
-  constructor(private api: LocalidadesService, public favoritos: FavoritosService) {}
-  ngOnInit(): void { this.consultar(); }
+  constructor(
+  private api: LocalidadesService,
+  public favoritos: FavoritosService,
+  private route: ActivatedRoute
+) {}
+  ngOnInit(): void {
+  const id = this.route.snapshot.paramMap.get('id');
+
+  if (id) {
+    this.codigo = id;
+  }
+
+  this.consultar();
+}
   get estado() { return this.municipio ? obterEstado(this.municipio) : undefined; }
   consultar(): void {
     this.requisicao?.unsubscribe(); this.municipio = undefined; this.erro = ''; this.carregando = false;

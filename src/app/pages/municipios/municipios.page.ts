@@ -10,7 +10,22 @@ import { CodigoIbgePipe } from '../../pipes/codigo-ibge.pipe';
 import { NomeUfPipe } from '../../pipes/nome-uf.pipe';
 import { DestaqueDirective } from '../../directives/destaque.directive';
 import { SelecionadoDirective } from '../../directives/selecionado.directive';
-@Component({ standalone: true, imports: [FormsModule, UpperCasePipe, IonButton, IonSpinner, CodigoIbgePipe, NomeUfPipe, DestaqueDirective, SelecionadoDirective], templateUrl: './municipios.page.html' })
+import { RouterLink } from '@angular/router';
+@Component({
+  standalone: true,
+  imports: [
+    FormsModule,
+    UpperCasePipe,
+    IonButton,
+    IonSpinner,
+    CodigoIbgePipe,
+    NomeUfPipe,
+    DestaqueDirective,
+    SelecionadoDirective,
+    RouterLink
+  ],
+  templateUrl: './municipios.page.html'
+})
 export class MunicipiosPage implements OnInit, OnDestroy {
   estados: Estado[] = [];
   municipios: Municipio[] = [];

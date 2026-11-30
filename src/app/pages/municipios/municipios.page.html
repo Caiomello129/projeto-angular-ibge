@@ -1,4 +1,152 @@
-<header class="page-header"><span class="eyebrow">EXPLORAR</span><h1>Municípios</h1><p>Selecione um estado e pesquise suas localidades.</p></header>
-<section class="panel"><div class="filters"><label>Estado<select [(ngModel)]="uf" (ngModelChange)="carregar()">@for (estado of estados; track estado.id) {<option [value]="estado.sigla">{{ estado.nome }} — {{ estado.sigla | uppercase }}</option>}</select></label><label>Pesquisar município<input type="search" [(ngModel)]="busca" (ngModelChange)="pagina = 1" placeholder="Nome ou código IBGE"></label></div>
-@if (carregando) { <div class="status"><ion-spinner></ion-spinner> Carregando dados do IBGE...</div> } @else if (erro) { <div class="status" role="alert">{{ erro }} <ion-button fill="outline" (click)="iniciar()">Tentar novamente</ion-button></div> } @else if (filtrados.length === 0) { <div class="status">Nenhum município encontrado.</div> } @else {
-<div class="result-count">{{ filtrados.length }} municípios encontrados</div><div class="table-scroll"><table><thead><tr><th>Município</th><th>Código IBGE</th><th>Favorito</th></tr></thead><tbody>@for (m of visiveis; track m.id) {<tr appDestaque><td>{{ m.nome | nomeUf:uf }}</td><td class="mono">{{ m.id | codigoIbge }}</td><td><button class="save" [appSelecionado]="favoritos.contem(m.id)" (click)="alternar(m)">{{ favoritos.contem(m.id) ? 'Salvo' : 'Salvar' }}</button></td></tr>}</tbody></table></div><div class="pagination"><ion-button size="small" fill="outline" [disabled]="pagina === 1" (click)="pagina = pagina - 1">Anterior</ion-button><span>Página {{ pagina }} de {{ totalPaginas }}</span><ion-button size="small" fill="outline" [disabled]="pagina === totalPaginas" (click)="pagina = pagina + 1">Próxima</ion-button></div> }</section>
+<header class="page-header">
+  <span class="eyebrow">EXPLORAR</span>
+  <h1>Municípios</h1>
+  <p>Selecione um estado e pesquise suas localidades.</p>
+</header>
+
+<section class="panel">
+
+  <div class="filters">
+
+    <label>
+      Estado
+
+      <select [(ngModel)]="uf" (ngModelChange)="carregar()">
+
+        @for (estado of estados; track estado.id) {
+          <option [value]="estado.sigla">
+            {{ estado.nome }} — {{ estado.sigla | uppercase }}
+          </option>
+        }
+
+      </select>
+    </label>
+
+    <label>
+      Pesquisar município
+
+      <input
+        type="search"
+        [(ngModel)]="busca"
+        (ngModelChange)="pagina = 1"
+        placeholder="Nome ou código IBGE"
+      >
+    </label>
+
+  </div>
+
+  @if (carregando) {
+
+    <div class="status">
+      <ion-spinner></ion-spinner>
+      Carregando dados do IBGE...
+    </div>
+
+  } @else if (erro) {
+
+    <div class="status" role="alert">
+      {{ erro }}
+
+      <ion-button fill="outline" (click)="iniciar()">
+        Tentar novamente
+      </ion-button>
+    </div>
+
+  } @else if (filtrados.length === 0) {
+
+    <div class="status">
+      Nenhum município encontrado.
+    </div>
+
+  } @else {
+
+    <div class="result-count">
+      {{ filtrados.length }} municípios encontrados
+    </div>
+
+    <div class="table-scroll">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Município</th>
+            <th>Código IBGE</th>
+            <th>Detalhes</th>
+            <th>Favorito</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (m of visiveis; track m.id) {
+
+            <tr appDestaque>
+
+              <td>
+                {{ m.nome | nomeUf:uf }}
+              </td>
+
+              <td class="mono">
+                {{ m.id | codigoIbge }}
+              </td>
+
+              <td>
+                <ion-button
+                  size="small"
+                  fill="outline"
+                  [routerLink]="['/detalhes', m.id]"
+                >
+                  Ver detalhes
+                </ion-button>
+              </td>
+
+              <td>
+                <button
+                  class="save"
+                  [appSelecionado]="favoritos.contem(m.id)"
+                  (click)="alternar(m)"
+                >
+                  {{ favoritos.contem(m.id) ? 'Salvo' : 'Salvar' }}
+                </button>
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="pagination">
+
+      <ion-button
+        size="small"
+        fill="outline"
+        [disabled]="pagina === 1"
+        (click)="pagina = pagina - 1"
+      >
+        Anterior
+      </ion-button>
+
+      <span>
+        Página {{ pagina }} de {{ totalPaginas }}
+      </span>
+
+      <ion-button
+        size="small"
+        fill="outline"
+        [disabled]="pagina === totalPaginas"
+        (click)="pagina = pagina + 1"
+      >
+        Próxima
+      </ion-button>
+
+    </div>
+
+  }
+
+</section>
